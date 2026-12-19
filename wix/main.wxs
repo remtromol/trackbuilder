@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='windows-1252'?>
+<!--
+  WiX v3.14 installer manifest for cargo-wix (`cargo wix --no-build`).
+  Compatible with GitHub Actions `windows-latest` default WiX Toolset v3.14.
+-->
+<Wix xmlns='http://schemas.microsoft.com/wix/2006/wi'>
+  <Product
+    Id='*'
+    Name='FIM Circuit Studio 3D'
+    UpgradeCode='8F3B4A12-5D9C-4E7A-9B21-6C4E8A1D3F50'
+    Manufacturer='FIM Circuit Studio Contributors'
+    Language='1033'
+    Codepage='1252'
+    Version='$(var.Version)'>
+
+    <Package
+      Id='*'
+      Keywords='Installer'
+      Description='FIM Circuit Studio 3D — Native 2D CAD and 3D PBR motorsport circuit designer'
+      Manufacturer='FIM Circuit Studio Contributors'
+      InstallerVersion='450'
+      Languages='1033'
+      Compressed='yes'
+      InstallScope='perMachine'
+      SummaryCodepage='1252'
+      Platform='x64'/>
+
+    <MajorUpgrade
+      Schedule='afterInstallInitialize'
+      DowngradeErrorMessage='A newer version of [ProductName] is already installed.'/>
+
+    <Media Id='1' Cabinet='media1.cab' EmbedCab='yes' DiskPrompt='CD-ROM #1'/>
+    <Property Id='DiskPrompt' Value='FIM Circuit Studio 3D Installation'/>
+
+    <Icon Id='ProductICO' SourceFile='assets\windows\icon.ico'/>
+    <Property Id='ARPPRODUCTICON' Value='ProductICO'/>
+
+    <Directory Id='TARGETDIR' Name='SourceDir'>
+      <Directory Id='ProgramFiles64Folder' Name='PFiles'>
+        <Directory Id='APPLICATIONFOLDER' Name='FIM Circuit Studio 3D'>
+          <Component Id='MainBinary' Guid='4E2C9A71-3F8B-4D15-A6E2-1B9C5D7F0E34' Win64='yes'>
+            <File
+              Id='FimCircuitStudioExe'
+              Name='fim-circuit-studio.exe'
+              DiskId='1'
+              Source='$(var.CargoTargetBinDir)\fim-circuit-studio.exe'
+              KeyPath='yes'/>
+          </Component>
+        </Directory>
+      </Directory>
+
+      <Directory Id='ProgramMenuFolder'>
+        <Directory Id='ApplicationProgramsFolder' Name='FIM Circuit Studio 3D'>
+          <Component Id='StartMenuShortcut' Guid='9A7D2E54-6C1F-4B83-8E09-2D4F6A8C1B77' Win64='yes'>
+            <Shortcut
+              Id='ApplicationStartMenuShortcut'
+              Name='FIM Circuit Studio 3D'
+              Description='Native 2D CAD and 3D PBR motorsport circuit designer'
+              Target='[APPLICATIONFOLDER]fim-circuit-studio.exe'
+              WorkingDirectory='APPLICATIONFOLDER'
+              Icon='ProductICO'/>
+            <RemoveFolder Id='CleanUpShortCut' Directory='ApplicationProgramsFolder' On='uninstall'/>
+            <RegistryValue Root='HKCU' Key='Software\FIMCircuitStudio3D' Name='installed' Type='integer' Value='1' KeyPath='yes'/>
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <Feature Id='Complete' Title='FIM Circuit Studio 3D' Level='1' Display='expand'>
+      <ComponentRef Id='MainBinary'/>
+      <ComponentRef Id='StartMenuShortcut'/>
+    </Feature>
+  </Product>
+</Wix>

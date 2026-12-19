@@ -1,0 +1,79 @@
+[package]
+name = "fim-circuit-studio"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+description = "FIM Circuit Studio 3D — Native Rust hybrid 2D CAD + 3D PBR motorsport circuit designer exporting Godot 4.7.2 / Blender .glb"
+license = "MIT"
+authors = ["FIM Circuit Studio Contributors"]
+build = "build.rs"
+
+[features]
+default = []
+# Enable once Inter and JetBrains Mono .ttf files are placed in assets/fonts/
+bundled-fonts = []
+
+[dependencies]
+# 3D PBR engine (disable bevy_audio, bevy_gilrs, vorbis to drop alsa-lib/libudev deps)
+bevy = { version = "0.20", default-features = false, features = [
+    "bevy_asset",
+    "bevy_color",
+    "bevy_core_pipeline",
+    "bevy_gizmos",
+    "bevy_pbr",
+    "bevy_render",
+    "bevy_scene",
+    "bevy_sprite",
+    "bevy_state",
+    "bevy_text",
+    "bevy_ui",
+    "bevy_window",
+    "bevy_winit",
+    "default_font",
+    "multi_threaded",
+    "png",
+    "tonemapping_luts",
+    "x11",
+    "wayland",
+] }
+bevy_egui = "0.43"
+
+# Serialization & persistence
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+directories = "6.0"
+
+# Geometry, triangulation, GLB export & parallel texture synthesis
+earcutr = "0.4"
+gltf-json = "1.4"
+png = "0.17"
+rayon = "1.10"
+
+# Native OS file dialogs (non-Linux uses default native backend)
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+rfd = "0.15"
+
+# Native KDE Plasma Wayland portal file dialogs on Linux
+[target.'cfg(target_os = "linux")'.dependencies]
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[package.metadata.generate-rpm]
+assets = [
+    { source = "target/release/fim-circuit-studio", dest = "/usr/bin/fim-circuit-studio", mode = "755" },
+    { source = "assets/linux/fim-circuit-studio.desktop", dest = "/usr/share/applications/fim-circuit-studio.desktop", mode = "644" },
+    { source = "assets/linux/fim-circuit-studio.svg", dest = "/usr/share/icons/hicolor/scalable/apps/fim-circuit-studio.svg", mode = "644" },
+]

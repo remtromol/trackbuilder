@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=FIM Circuit Studio 3D
+Comment=Native 2D CAD and 3D PBR motorsport circuit designer with Godot 4.7.2 .glb export
+Exec=fim-circuit-studio
+Icon=fim-circuit-studio
+Terminal=false
+Categories=Graphics;3DGraphics;Engineering;
+StartupWMClass=fim-circuit-studio
+Keywords=motorsport;circuit;cad;3d;godot;glb;
