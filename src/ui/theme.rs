@@ -6,9 +6,15 @@ pub const CANVAS_BG: Color32 = Color32::from_rgb(0x13, 0x12, 0x10);
 pub const GRID_MINOR: Color32 = Color32::from_rgb(0x1B, 0x19, 0x16);
 pub const GRID_MAJOR: Color32 = Color32::from_rgb(0x27, 0x24, 0x20);
 
-pub const CHROME_FILL: Color32 = Color32::from_rgba_unmultiplied(34, 30, 26, 224);
-pub const POPOVER_FILL: Color32 = Color32::from_rgba_unmultiplied(41, 36, 31, 240);
-pub const CARD_FILL: Color32 = Color32::from_rgba_unmultiplied(48, 43, 38, 204);
+pub fn chrome_fill() -> Color32 {
+    Color32::from_rgba_unmultiplied(34, 30, 26, 224)
+}
+pub fn popover_fill() -> Color32 {
+    Color32::from_rgba_unmultiplied(41, 36, 31, 240)
+}
+pub fn card_fill() -> Color32 {
+    Color32::from_rgba_unmultiplied(48, 43, 38, 204)
+}
 pub const INPUT_WELL: Color32 = Color32::from_rgb(0x1B, 0x18, 0x15);
 pub const ACTIVE_SEGMENT: Color32 = Color32::from_rgb(0x40, 0x39, 0x32);
 
@@ -38,7 +44,7 @@ pub const SECTOR_COLORS: [Color32; 4] = [
 
 pub fn floating_frame() -> egui::Frame {
     egui::Frame::NONE
-        .fill(CHROME_FILL)
+        .fill(chrome_fill())
         .stroke(Stroke::NONE)
         .corner_radius(CornerRadius::same(16))
         .shadow(Shadow {
@@ -84,8 +90,8 @@ pub fn configure_egui_theme(mut contexts: EguiContexts) {
     }
 
     let mut visuals = egui::Visuals::dark();
-    visuals.window_fill = CHROME_FILL;
-    visuals.panel_fill = CHROME_FILL;
+    visuals.window_fill = chrome_fill();
+    visuals.panel_fill = chrome_fill();
     visuals.window_stroke = Stroke::NONE;
     visuals.widgets.noninteractive.bg_stroke = Stroke::NONE;
     visuals.widgets.inactive.bg_stroke = Stroke::NONE;

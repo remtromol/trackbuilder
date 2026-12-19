@@ -27,7 +27,7 @@ fn main() {
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {
                 title: "FIM Circuit Studio 3D".into(),
-                resolution: (prefs.window_width, prefs.window_height).into(),
+                resolution: (prefs.window_width as u32, prefs.window_height as u32).into(),
                 ..default()
             }),
             ..default()

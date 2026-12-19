@@ -25,7 +25,7 @@ pub fn render_floating_chrome(
         return;
     };
 
-    let screen = ctx.screen_rect();
+    let screen = ctx.content_rect();
 
     // 1. 2D CAD Pane (Full or Left Split)
     if state.view_mode != ViewMode::ThreeD {

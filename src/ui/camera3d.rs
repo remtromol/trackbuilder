@@ -32,7 +32,7 @@ pub fn setup_scene(mut commands: Commands) {
     commands.spawn((
         DirectionalLight {
             illuminance: 12_000.0,
-            shadows_enabled: true,
+            shadow_maps_enabled: true,
             ..default()
         },
         Transform::from_xyz(200.0, 350.0, 180.0).looking_at(Vec3::ZERO, Vec3::Y),
@@ -54,7 +54,7 @@ pub fn update_camera_rig(
 
     // Strict egui input absorption: ignore 3D orbit/pan/zoom when pointer is over egui UI.
     if let Ok(ctx) = contexts.ctx_mut() {
-        if ctx.wants_pointer_input() || ctx.is_pointer_over_area() {
+        if ctx.egui_wants_pointer_input() || ctx.is_pointer_over_egui() {
             motion_evr.clear();
             wheel_evr.clear();
             return;

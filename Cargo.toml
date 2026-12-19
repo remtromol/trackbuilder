@@ -20,6 +20,7 @@ bevy = { version = "0.20", default-features = false, features = [
     "bevy_color",
     "bevy_core_pipeline",
     "bevy_gizmos",
+    "bevy_log",
     "bevy_pbr",
     "bevy_render",
     "bevy_scene",
@@ -45,7 +46,7 @@ directories = "6.0"
 
 # Geometry, triangulation, GLB export & parallel texture synthesis
 earcutr = "0.4"
-gltf-json = "1.4"
+gltf-json = { version = "1.4", features = ["names"] }
 png = "0.17"
 rayon = "1.10"
 
